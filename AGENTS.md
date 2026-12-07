@@ -42,7 +42,7 @@ report a check you did not run.
 
 ## Before launch
 
-Do both before a real user signs in.
+Do all four before a real user signs in.
 
 - **SSL:** set `proxy.ssl: true` and `proxy.host` in `config/deploy.yml`, and
   turn on `config.assume_ssl` and `config.force_ssl` in
@@ -51,6 +51,11 @@ Do both before a real user signs in.
   cookie.
 - **Email:** set SMTP in `config/environments/production.rb`. Password reset
   mail is not delivered without it.
+- **Backups:** the PostgreSQL accessory keeps its data in a directory on the
+  app server. Copy a daily `pg_dump` of all four databases off the server, and
+  restore one copy into a scratch database once to prove it works.
+- **Monitoring:** point an uptime check at `/up`, and send exceptions to a
+  place someone reads.
 
 ## Known tradeoffs
 
