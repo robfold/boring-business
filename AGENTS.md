@@ -40,15 +40,34 @@ report a check you did not run.
 - Fix a bug by writing a test that fails on it first.
 - Prefer model and request tests. Add one system test per user journey.
 
+## Before launch
+
+Do both before a real user signs in.
+
+- **SSL:** set `proxy.ssl: true` and `proxy.host` in `config/deploy.yml`, and
+  turn on `config.assume_ssl` and `config.force_ssl` in
+  `config/environments/production.rb`. Until then the session cookie has no
+  `Secure` flag and travels over plain HTTP. `force_ssl` adds the flag to every
+  cookie.
+- **Email:** set SMTP in `config/environments/production.rb`. Password reset
+  mail is not delivered without it.
+
+## Known tradeoffs
+
+- Sign-up answers "Email address has already been taken", so anyone can check
+  whether an address has an account. Sign-in and password reset do not reveal
+  this. Sign-up is limited to 10 attempts per 3 minutes per IP. If account
+  existence must stay private, change sign-up to an email confirmation flow
+  that answers the same way for new and existing addresses.
+- Sessions do not expire on the server. A session lasts until sign-out. Add an
+  age check in `find_session_by_cookie` if users must sign in again after a
+  set time.
+
 ## Add when
 
 - **Image variants:** add `image_processing` 2.0.3 or later, after
   `bin/rails active_storage:install`. Versions before 2.0.3 have critical
   security advisories.
-- **Real email:** set SMTP in `config/environments/production.rb` before
-  launch. Password reset mail is not delivered without it.
-- **A real domain:** turn on `proxy.ssl` in `config/deploy.yml` and
-  `config.assume_ssl` and `config.force_ssl` in production.
 - **Slow requests caused by jobs:** move jobs to `servers.job` in
   `config/deploy.yml`.
 - **Files that do not belong on the server disk:** point Active Storage at R2

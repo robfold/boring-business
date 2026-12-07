@@ -62,8 +62,10 @@ bin/setup
 3. Export `BORING_BUSINESS_DATABASE_PASSWORD` in your shell.
 4. Run `bin/kamal setup` once, then `bin/kamal deploy` for every release.
 
-Before launch, read "Add when" in `AGENTS.md`. Password reset mail needs SMTP,
-and a real domain needs SSL.
+Before a real user signs in, do "Before launch" in `AGENTS.md`: turn on SSL so
+the session cookie is `Secure`, and set SMTP so password reset mail is
+delivered. "Known tradeoffs" in the same file lists what this starter accepts
+on purpose.
 
 ## What was checked
 

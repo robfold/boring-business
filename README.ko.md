@@ -59,9 +59,10 @@ bin/setup
 3. 셸에서 `BORING_BUSINESS_DATABASE_PASSWORD`를 export합니다.
 4. 처음 한 번은 `bin/kamal setup`을 실행합니다. 그 뒤 배포는 매번 `bin/kamal deploy`로 합니다.
 
-출시 전에 `AGENTS.md`의 "Add when"을 읽습니다.
-비밀번호 재설정 메일은 SMTP 설정이 있어야 나갑니다.
-실제 도메인에는 SSL 설정이 필요합니다.
+실제 사용자가 로그인하기 전에 `AGENTS.md`의 "Before launch" 두 가지를 합니다.
+SSL을 켜야 세션 쿠키에 `Secure` 표시가 붙습니다.
+SMTP를 설정해야 비밀번호 재설정 메일이 나갑니다.
+이 보일러플레이트가 일부러 받아들인 절충점은 같은 파일의 "Known tradeoffs"에 있습니다.
 
 ## 확인한 것
 
